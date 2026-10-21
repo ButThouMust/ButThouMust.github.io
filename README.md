@@ -41,15 +41,17 @@ Machi is so highly regarded in Japan, and why no fan translation has appeared
 yet for it. One protagonist's story has several *virtually untranslatable*
 text passages, that depend on reading Japanese text in specific ways.
 
+I have successfully inserted a test script with just the first few pages of
+Ushio's story roughly translated, just as a proof of concept that text insertion
+is indeed possible.
+
 ## Otogirisou Sosei-hen (PS1)
 Font identified. Proprietary graphics decompressor (flavor of LZSS) created.
-Script dumper program hopefully finished. I have a script dump but have not
-tried to create a text reinserter.
+I can both dump the script and do basic text reinsertion. Menu text will be a
+pain to take care of.
 
-I don't have any major experience with PS1 hacking but have published a
-[Github repo](https://github.com/ButThouMust/otogirisou-ps1) with a handful of
-my findings with looking at the game's code in Ghidra. Please contact me if you
-would like to contribute to it or use it as a base for a project!
+Problem: I don't know where is the font's metadata like character dimensions,
+which I do have to locate if I want to insert a new font.
 
 ## YaruDora series (PS1)
 I don't know how serious of a project this will become, but this probably
@@ -74,12 +76,12 @@ encounter with an amnesiac woman. There are two other games on PS2: Scandal, and
 a two-part game based on Blood The Last Vampire. All the games minus Scandal
 would get rereleased on PSP.
 
-Note: [Double Cast](https://www.romhacking.net/translations/5777/) and
+Note: both [Double Cast](https://www.romhacking.net/translations/5777/) and
 [Sampaguita](https://github.com/Eight-Mansions/yarudora_3_psp) on PSP have
-English fan translation patches. I learned of this after finishing Double Cast
-PS1. I think, had I known about the patches before buying my copies, I still
-would have gotten the much more affordable PS1 releases (~$15 each vs ~$100
-each).
+English fan translation patches. I learned of this after I was done playing
+Double Cast PS1. I think, had I known about the patches before buying my copies,
+I still would have gotten the much more affordable PS1 releases (~$15 each vs
+~$100 each on eBay).
 
 ### Hacking progress
 I own Double Cast (100.00%) and Kisetsu o Dakishimete (all endings viewed) on
@@ -119,6 +121,7 @@ middle of previous XA files. Their start sectors can even be only 1 sector after
 the start of the previous XA file.
 
 ## Kamaitachi no Yoru Tokubetsu-hen (PS1)
+This is totally different interally compared to Otogirisou PS1 and Machi PS1.
 Some of the script files are compressed. Ghidra's decompilation of the relevant
 decompression ASM was really long and complicated, and so I decided to put that
 off for another day.
@@ -127,10 +130,6 @@ off for another day.
 This has my favorite version of the series's Dristone mode. I've identified a
 decent amount of the text but haven't gotten around to making text dumpers.
 
-## Valkyrie no Bouken in Namco Anthology 2 (PS1)
-I figured out where the text is and have a basic idea of where to look for the
-pointers, but haven't gotten around to doing a script dumper.
-
 ## Magic Knight Rayearth 2nd: The Missing Colors (GB)
 I had played this in Japanese and like this the best of the Rayearth games
 besides the one on Saturn. It's still a bit simplistic for a JRPG, though. I was
@@ -138,4 +137,4 @@ disappointed to find that the script in the existing translation patch had to be
 greatly compromised to fit, because the patch creator couldn't repoint the text.
 
 I dug around in this and found a decent amount of text in it, but I won't be too
-upset if another group has/had made more signifcant progress in it than me.
+upset if another group has/had made more significant progress in it than me.
