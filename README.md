@@ -1,5 +1,5 @@
 Here is my pathetic excuse for a personal site for the ROM hacking projects I've
-done, am doing, or am interested in doing.
+done, am doing, or am interested in doing. [Last update: December 21, 2026]
 
 # <ins>A little about me</ins>
 I have a bachelor's degree in computer engineering.
@@ -45,10 +45,14 @@ I have successfully inserted a test script with just the first few pages of
 Ushio's story roughly translated, just as a proof of concept that text insertion
 is indeed possible.
 
+I've figured out everything you need to know about the font files' data format
+to be able to insert a new font into the game.
+
 ## Otogirisou Sosei-hen (PS1)
 Font identified. Proprietary graphics decompressor (flavor of LZSS) created.
-I can both dump the script and do basic text reinsertion. Menu text will be a
-pain to take care of.
+I can both dump the script and do basic script reinsertion. Menu text will be a
+pain to take care of. I figured out a way to cut out the disc's content for its
+demo of Machi, which roughly halves the disc image size.
 
 Problem: I don't know where is the font's metadata like character dimensions,
 which I do have to locate if I want to insert a new font.
@@ -74,7 +78,7 @@ The four PS1 games are all separate stories but have the common themes of being
 set in a particular season, and being about a college student who has a fateful
 encounter with an amnesiac woman. There are two other games on PS2: Scandal, and
 a two-part game based on Blood The Last Vampire. All the games minus Scandal
-would get rereleased on PSP.
+would get rereleased on PSP, with both parts of BTLV being crammed into one UMD.
 
 Note: both [Double Cast](https://www.romhacking.net/translations/5777/) and
 [Sampaguita](https://github.com/Eight-Mansions/yarudora_3_psp) on PSP have
@@ -83,10 +87,13 @@ Double Cast PS1. I think, had I known about the patches before buying my copies,
 I still would have gotten the much more affordable PS1 releases (~$15 each vs
 ~$100 each on eBay).
 
+I own copies of Double Cast PS1 (100.00%), Kisetsu o Dakishimete PS1 (all endings
+viewed), Sampaguita PS1 (not started), Scandal (barely started), and Blood The
+Last Vampire PSP (not started).
+
 ### Hacking progress
-I own Double Cast (100.00%) and Kisetsu o Dakishimete (all endings viewed) on
-PS1. I started with digging around in Double Cast because I finished it first,
-but also looked in Kisetsu once I had most of the endings.
+I started with digging around in Double Cast because I finished it first, but
+also looked in Kisetsu once I had most of the endings.
 
 In light of how Cargodin, the translator for the aforementioned PSP patches, has
 said a similar project for Yukiwari no Hana has stalled but has a complete story
@@ -98,10 +105,9 @@ This was enough information for me to make a basic text dumper, for just the
 text without the pointers. More on the pointers later.
 
 I confirmed two suspicions of mine that Sugar & Rockets reused file formats and
-code between the games (Sony published all four in 1998), and that my script
-file dumper for Double Cast should also work for Kisetsu. But I can't say for
-sure about Sampaguita and Yukiwari no Hana until I buy copies of them, rip them,
-and examine their files.
+code between the games (Sony published all four in 1998), and that the script
+file dumper I wrote for Double Cast also works for Kisetsu and Sampaguita. It
+should be safe to say it'll work for Yukiwari no Hana as well.
 
 I was able to intuit the text pointers' format (16-bit intra-file offsets).
 They exist within part of the text files that I think is "scripting data,"
@@ -114,14 +120,16 @@ scripting data, and cross references these two data sets. I would imagine there
 must be pointers for the scripting data as well (do choices, jump to scripting
 data based on progress flags, etc.), but I have not looked into this yet.
 
-One complication for rebuilding the disc images: the audio files for the voice
-acting use not just a non-standard XA format, but also an unusual data layout on
-the disc. It is common for XA files in a directory to have a start sector in the
-middle of previous XA files. Their start sectors can even be only 1 sector after
-the start of the previous XA file.
+One complication for rebuilding the disc images: they use an unusual layout for
+the voice acting's audio files. While I was able to find a way to perfectly
+rebuild the JP discs from their extracted file systems, it required hard-coding
+the start sectors of all the XA files (you cannot just insert one file in the
+sector after the end of the previous file). Hard-coded start sectors are fine
+for a quick rebuild test but will wreak havoc once you want to insert translated
+script files that will most likely not fit in the original script files' space.
 
 ## Kamaitachi no Yoru Tokubetsu-hen (PS1)
-This is totally different interally compared to Otogirisou PS1 and Machi PS1.
+This is totally different internally compared to Otogirisou PS1 and Machi PS1.
 Some of the script files are compressed. Ghidra's decompilation of the relevant
 decompression ASM was really long and complicated, and so I decided to put that
 off for another day.
